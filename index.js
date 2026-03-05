@@ -4,48 +4,48 @@ require('dotenv').config();
 
 const app = express();
 
-// Middleware
-app.use(express.json());           // JSON body parse karne ke liye
-app.use(cors());                   // Frontend se call allow karega
 
-// Basic health check route
+app.use(express.json());           
+app.use(cors());                  
+
+
 app.get('/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
-    message: 'Server is running 🔥',
+    message: 'Server is running smoothly!',
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
   });
 });
 
-// Example API route
+
 app.get('/api/hello', (req, res) => {
   const name = req.query.name || 'Bhai';
   res.json({
-    message: `Hello ${name}! Backend ready hai Render pe deploy karne ko! 🚀`
+    message: `Hello ${name}! Backend ready to serve you!`
   });
 });
 
-// POST example (body bhej sakte ho)
+
 app.post('/api/echo', (req, res) => {
   res.json({
     received: req.body,
-    message: 'Data mila bhai!'
+    message: 'Data received!'
   });
 });
 
-// 404 handler
+
 app.use((req, res) => {
-  res.status(404).json({ error: 'Route nahi mila bhai' });
+  res.status(404).json({ error: 'Route not found' });
 });
 
-// Error handler
+
 app.use((err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ error: 'Server mein gadbad ho gayi' });
+  res.status(500).json({ error: 'Server error' });
 });
 
-// Render PORT use karega automatically
+
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
